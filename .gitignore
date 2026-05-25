@@ -1,0 +1,35 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+package-lock.json
+
+# Local configurations & secrets
+.env
+local_secrets.json
+
+# IDE specific files
+.vscode/
+.idea/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Scraper downloaded PDFs and extracted texts
+downloads/
+extracted_texts/
+
+# Private/Raw database backups
+archive/raw_*.js
+*_raw.js
+raw_*.js
+*.jsonl
+*.json
+!package.json
+!package-lock.json
+

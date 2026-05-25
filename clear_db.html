@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>緊急清除工具</title>
+<style>
+  body { font-family: sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  .box { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; padding: 2rem; max-width: 480px; width: 100%; text-align: center; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.5rem; color: #f87171; }
+  p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+  .btn { display: block; width: 100%; padding: 0.75rem; border-radius: 0.6rem; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; margin-bottom: 0.75rem; transition: opacity 0.2s; }
+  .btn:hover { opacity: 0.85; }
+  .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; }
+  .btn-gray { background: #334155; color: #cbd5e1; }
+  #status { margin-top: 1rem; font-size: 0.85rem; padding: 0.65rem; border-radius: 0.5rem; display: none; }
+  .ok { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); display: block !important; }
+  pre { text-align: left; background: #0f172a; border-radius: 0.5rem; padding: 0.75rem; font-size: 0.75rem; color: #94a3b8; overflow-x: auto; margin-top: 1rem; max-height: 200px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🚨 緊急題庫清除工具</h1>
+  <p>若 study_portal.html 因自訂題庫格式錯誤而卡住，請在此頁面執行清除操作（兩個頁面共用同一個 localhost 的 localStorage）。</p>
+  
+  <button class="btn btn-red" onclick="clearDb()">🗑️ 立即清除自訂題庫 (custom_questions_db)</button>
+  <button class="btn btn-gray" onclick="showContents()">🔍 查看目前 localStorage 內容</button>
+  <button class="btn btn-gray" onclick="clearAll()">⚠️ 清除全部 localStorage（含 API Key / 設定）</button>
+
+  <div id="status"></div>
+  <pre id="preview" style="display:none;"></pre>
+</div>
+
+<script>
+  function clearDb() {
+    if (localStorage.getItem("custom_questions_db")) {
+      localStorage.removeItem("custom_questions_db");
+      showStatus("✅ custom_questions_db 已成功清除！請回到 study_portal.html 重新整理頁面。", "ok");
+    } else {
+      showStatus("ℹ️ localStorage 中沒有 custom_questions_db，無需清除。", "ok");
+    }
+  }
+
+  function clearAll() {
+    if (confirm("確定要清除所有 localStorage 嗎？包含 API Key、主題設定都會消失。")) {
+      localStorage.clear();
+      showStatus("✅ 所有 localStorage 資料已清除。", "ok");
+    }
+  }
+
+  function showContents() {
+    const preview = document.getElementById("preview");
+    const keys = Object.keys(localStorage);
+    if (keys.length === 0) {
+      preview.textContent = "（localStorage 目前是空的）";
+    } else {
+      let output = "";
+      keys.forEach(k => {
+        const val = localStorage.getItem(k);
+        const preview_val = val && val.length > 120 ? val.substring(0, 120) + "...[截斷]" : val;
+        output += `[${k}]:\n${preview_val}\n\n`;
+      });
+      preview.textContent = output;
+    }
+    preview.style.display = "block";
+  }
+
+  function showStatus(msg, cls) {
+    const el = document.getElementById("status");
+    el.textContent = msg;
+    el.className = cls;
+  }
+
+  // 自動顯示目前 localStorage 狀態
+  window.onload = function() {
+    const hasCustomDb = !!localStorage.getItem("custom_questions_db");
+    const preview = document.getElementById("preview");
+    preview.textContent = hasCustomDb 
+      ? `⚠️ 偵測到 custom_questions_db (${(localStorage.getItem("custom_questions_db") || "").length} bytes)\n請點上方紅色按鈕清除。` 
+      : "✅ 目前無自訂題庫，localStorage 狀態正常。";
+    preview.style.display = "block";
+  };
+</script>
+</body>
+</html>

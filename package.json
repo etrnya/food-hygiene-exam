@@ -1,0 +1,16 @@
+{
+  "name": "food-hygiene-exam",
+  "version": "1.0.0",
+  "description": "",
+  "main": "debug_mcp.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  }
+}
